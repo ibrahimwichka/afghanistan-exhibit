@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Relationship between Foreign Intervention and Ethnic Conflict in Afghanistan · Digital Exhibit: Analyzing Conflict in Afghanistan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--paper:#faf8f3;--card:#ffffff;--ink:#1f1e1b;--soft:#625f58;--rule:#dcd7cc;--tint:#f2eee5;--accent:#8a2b23;--deep:#1d2433;--on:#f4f1ea}
 *{box-sizing:border-box;min-width:0}
@@ -148,6 +148,190 @@ footer a{color:var(--on)}
 .photo .credit{display:block;margin-top:4px;font-size:12px;color:#8c877c}
 .photo .credit a{color:inherit}
 @media (max-width:760px){.photos{grid-template-columns:minmax(0,1fr)}}
+
+/* ==================== v2 design layer ==================== */
+:root{--gold:#b08a4a;--era:#1d2433;--serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+body{background:var(--paper);background-image:radial-gradient(1200px 500px at 50% -120px,rgba(176,138,74,.07),transparent 70%)}
+::selection{background:rgba(138,43,35,.18)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{letter-spacing:-.012em}
+
+/* ---------- title page ---------- */
+header.title{background:
+  radial-gradient(900px 520px at 85% 10%,rgba(176,138,74,.16),transparent 62%),
+  radial-gradient(700px 500px at 0% 100%,rgba(138,43,35,.22),transparent 60%),
+  var(--deep);
+  padding:104px 0 96px;overflow:hidden}
+header.title::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+header.title .col{position:relative;z-index:1}
+header.title .label{display:inline-flex;align-items:center;gap:12px}
+header.title .label::before{content:"";width:34px;height:1px;background:#d9a38f}
+header.title h1{font-weight:500;font-size:clamp(40px,5.2vw,68px);line-height:1.1}
+.meta{border-top-color:rgba(244,241,234,.18)}
+.mini-map img{filter:drop-shadow(0 12px 28px rgba(0,0,0,.45));opacity:.95;transition:transform .8s var(--ease)}
+.mini-map:hover img{transform:scale(1.025) rotate(-.6deg)}
+.mini-flags{align-self:center}
+.flag{position:relative;display:block}
+.flag img{display:block;width:64px;height:auto;aspect-ratio:3/2;object-fit:cover;border:1px solid rgba(244,241,234,.28);box-shadow:0 6px 16px -6px rgba(0,0,0,.7);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.flag:hover img{transform:translateY(-4px);box-shadow:0 12px 22px -8px rgba(0,0,0,.8)}
+.flag::after{content:attr(data-name);position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);opacity:0;pointer-events:none;white-space:nowrap;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--on);background:rgba(0,0,0,.55);padding:5px 8px;border-radius:2px;transition:opacity .25s,transform .25s var(--ease)}
+.flag:hover::after{opacity:1;transform:translate(-50%,0)}
+.enter{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:13px 22px;color:var(--on);text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(244,241,234,.45);transition:background .3s,color .3s,border-color .3s}
+.enter span{display:inline-block;transition:transform .3s var(--ease)}
+.enter:hover{background:var(--on);color:var(--deep);border-color:var(--on)}
+.enter:hover span{transform:translateY(3px)}
+.contents{background:rgba(255,255,255,.04);border-color:rgba(244,241,234,.2);backdrop-filter:blur(2px)}
+.contents li a{transition:padding-left .3s var(--ease),color .3s}
+.contents li a:hover{padding-left:6px}
+.contents a:hover span{text-decoration:none}
+.contents a b{font-family:var(--serif);font-weight:500}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+html.js header.title .col>div>*,html.js header.title .contents{animation:rise .9s var(--ease) both}
+html.js header.title .col>div>*:nth-child(1){animation-delay:.05s}
+html.js header.title .col>div>*:nth-child(2){animation-delay:.15s}
+html.js header.title .col>div>*:nth-child(3){animation-delay:.28s}
+html.js header.title .col>div>*:nth-child(4){animation-delay:.38s}
+html.js header.title .col>div>*:nth-child(5){animation-delay:.48s}
+html.js header.title .col>div>*:nth-child(6){animation-delay:.58s}
+html.js header.title .contents{animation-delay:.4s}
+
+/* ---------- sticky bar, progress, rail ---------- */
+.bar{background:rgba(250,248,243,.9);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px)}
+.bar .name{font-weight:500}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+.rail{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:9;display:none;flex-direction:column;gap:6px;opacity:0;pointer-events:none;transition:opacity .4s}
+.rail.show{opacity:1;pointer-events:auto}
+.rail a{position:relative;display:flex;align-items:center;justify-content:flex-end;width:24px;height:24px}
+.rail a i{display:block;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--soft);background:var(--paper);transition:transform .3s var(--ease),background .3s,border-color .3s}
+.rail a:hover i,.rail a.on i{transform:scale(1.5);background:var(--accent);border-color:var(--accent)}
+.rail a::before{content:attr(data-t);position:absolute;right:30px;white-space:nowrap;font:600 12px/1 var(--sans);letter-spacing:.06em;color:var(--on);background:var(--deep);padding:7px 10px;border-radius:2px;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+.rail a:hover::before,.rail a:focus-visible::before{opacity:1;transform:none}
+@media(min-width:1180px){.rail{display:flex}}
+
+/* ---------- introduction ---------- */
+#introduction{padding-top:96px}
+#introduction h2{font-weight:500;max-width:26ch}
+.hint{margin:0;max-width:30ch}
+.doc{position:relative;border:1px solid var(--rule);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 40px -28px rgba(31,30,27,.35);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.doc::before{content:"“";position:absolute;right:22px;top:6px;font:400 110px/1 var(--serif);color:rgba(138,43,35,.09);pointer-events:none}
+.doc:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 26px 46px -26px rgba(31,30,27,.4)}
+.doc .yr{font-weight:500;font-size:40px;letter-spacing:-.01em}
+
+/* ---------- rooms: threshold ---------- */
+.room{padding:0;background:var(--paper)!important;border-top:0}
+.room>.col{padding-block:84px 96px}
+.threshold{position:relative;isolation:isolate;overflow:hidden;color:var(--on);min-height:min(74vh,720px);display:flex;align-items:center;padding:110px 0 100px;--era:#1d2433}
+.threshold[data-era="1"]{--era:#2a2318;--era2:#1d2433}
+.threshold[data-era="2"]{--era:#2d1c1f;--era2:#1d2433}
+.threshold[data-era="3"]{--era:#22262b;--era2:#33241f}
+.threshold[data-era="4"]{--era:#1b2a2d;--era2:#1d2433}
+.threshold[data-era="5"]{--era:#1d2433;--era2:#2b3552}
+.th-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(800px 420px at 85% 0%,rgba(176,138,74,.16),transparent 60%),linear-gradient(155deg,var(--era),var(--era2,#1d2433))}
+.th-bg::after{content:"";position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.threshold .col{width:100%}
+.th-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,88px);align-items:center}
+.th-num{font:300 clamp(150px,22vw,320px)/.78 var(--serif);color:transparent;-webkit-text-stroke:1.5px rgba(244,241,234,.38);letter-spacing:-.04em;user-select:none}
+.th-label{margin:0 0 10px;font:600 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d9a38f}
+.th-years{margin:0 0 22px;font:400 clamp(22px,2.6vw,30px)/1 var(--serif);font-style:italic;color:rgba(244,241,234,.82);display:flex;align-items:center;gap:16px}
+.th-years::after{content:"";height:1px;width:clamp(60px,10vw,140px);background:rgba(244,241,234,.4);transform-origin:0 50%}
+.threshold h2{font-weight:500;font-size:clamp(32px,4.4vw,56px);line-height:1.12;max-width:22ch;color:var(--on)}
+.th-cue{margin:34px 0 0;font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,234,.6)}
+.th-cue span{display:inline-block;margin-left:8px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.threshold::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold) 55%,transparent)}
+@media(max-width:760px){.th-grid{grid-template-columns:minmax(0,1fr);gap:8px}.th-num{font-size:150px}.threshold{min-height:auto;padding:72px 0 64px}}
+
+/* door opens: dark panel parts from the centre on entry */
+html.js .threshold .th-bg{clip-path:inset(0 50% 0 50%);transition:clip-path 1.1s var(--ease)}
+html.js .threshold.in .th-bg{clip-path:inset(0 0 0 0)}
+html.js .threshold .th-num,html.js .threshold .th-label,html.js .threshold .th-years,html.js .threshold h2,html.js .threshold .th-cue{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js .threshold.in .th-num{opacity:1;transform:none;transition-delay:.25s}
+html.js .threshold.in .th-label{opacity:1;transform:none;transition-delay:.45s}
+html.js .threshold.in .th-years{opacity:1;transform:none;transition-delay:.55s}
+html.js .threshold.in h2{opacity:1;transform:none;transition-delay:.68s}
+html.js .threshold.in .th-cue{opacity:1;transform:none;transition-delay:.95s}
+html.js .threshold .th-years::after{transform:scaleX(0);transition:transform 1s var(--ease) .8s}
+html.js .threshold.in .th-years::after{transform:none}
+
+/* ---------- room content ---------- */
+.room-body{gap:clamp(36px,5vw,72px)}
+.q{position:relative;padding:4px 0}
+blockquote{font-size:21px;line-height:1.55;border-left:0;padding:0 0 0 26px;position:relative}
+blockquote::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;background:linear-gradient(var(--accent),var(--gold));border-radius:2px}
+.cite{margin-left:26px}
+.cite b{display:inline-block;margin-right:6px;padding:2px 8px;font:600 10.5px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--accent);border-radius:2px}
+.q+.q{border-top:1px solid var(--rule)}
+
+.photo,.mat{border:1px solid var(--rule);background:#fff;box-shadow:0 1px 0 #fff inset,0 24px 44px -30px rgba(31,30,27,.5);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.photo:hover{transform:translateY(-4px);box-shadow:0 1px 0 #fff inset,0 32px 52px -30px rgba(31,30,27,.55)}
+.photo img{cursor:zoom-in;transition:transform .8s var(--ease),filter .5s}
+.photo{overflow:hidden}
+.photo img:hover{filter:contrast(1.03) saturate(1.04)}
+.photo figcaption{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);font-size:13.5px}
+.photo figcaption b{font-family:var(--serif);font-weight:600}
+.photos{gap:clamp(24px,3vw,40px)}
+
+.para,.sub{max-width:74ch}
+.room>.col>.para{margin-top:56px}
+.para p{font-size:19px;line-height:1.75}
+.para p::first-letter{font:500 3.1em/.82 var(--serif);float:left;margin:6px 10px 0 0;color:var(--accent)}
+.sub h4{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sub h4::after{content:"";height:1px;flex:1;background:var(--rule)}
+.sub p{font-size:18px;line-height:1.75}
+.room>.col>.sub{margin-top:36px;padding:28px 32px;background:var(--tint);border:1px solid var(--rule);border-left:3px solid var(--accent)}
+
+.next-room{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;margin-top:72px;padding:22px 26px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--rule);transition:transform .4s var(--ease),border-color .3s,box-shadow .4s var(--ease)}
+.next-room:hover{transform:translateX(6px);border-color:var(--accent);box-shadow:0 18px 34px -26px rgba(31,30,27,.5)}
+.nr-k{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.nr-t{font-size:17px;line-height:1.45;color:var(--soft)}
+.nr-t b{display:block;color:var(--ink);font-weight:600;font-size:15px;font-family:var(--sans);letter-spacing:.02em;margin-bottom:2px}
+.nr-a{font-size:26px;color:var(--accent);transition:transform .4s var(--ease)}
+.next-room:hover .nr-a{transform:translateX(6px)}
+@media(max-width:640px){.next-room{grid-template-columns:minmax(0,1fr) auto}.nr-k{display:none}}
+
+/* ---------- key terms ---------- */
+.term{all:unset;cursor:help;border-bottom:1.5px dotted var(--accent);color:inherit;transition:background .2s}
+.term:hover,.term:focus-visible{background:rgba(138,43,35,.09)}
+.tip{position:absolute;z-index:40;max-width:300px;padding:13px 16px 14px;background:var(--deep);color:var(--on);font:14.5px/1.5 var(--sans);box-shadow:0 20px 40px -14px rgba(0,0,0,.55);border-left:3px solid var(--gold);animation:rise .25s var(--ease)}
+.tip b{display:block;margin-bottom:3px;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d9a38f}
+.tip[hidden]{display:none}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:4vw;background:rgba(14,18,28,.9);backdrop-filter:blur(6px);animation:fade .3s ease}
+.lightbox[hidden]{display:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lightbox figure{max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;animation:rise .45s var(--ease)}
+.lightbox img{max-width:100%;max-height:76vh;width:auto;height:auto;background:#fff;box-shadow:0 30px 80px -20px #000}
+.lightbox figcaption{color:rgba(244,241,234,.85);max-width:70ch;text-align:center;margin:0}
+.lightbox figcaption a,.lightbox figcaption .credit{color:rgba(244,241,234,.6)}
+.lightbox figcaption b{color:var(--on)}
+.lb-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid rgba(244,241,234,.4);background:transparent;color:var(--on);font:300 30px/1 var(--sans);cursor:pointer;transition:background .25s}
+.lb-close:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- article panel, sources, footer ---------- */
+.article{box-shadow:0 24px 44px -30px rgba(31,30,27,.5)}
+#sources{background:var(--tint)}
+#sources h2{font-weight:500}
+.biblio li{transition:background .25s,padding-left .25s var(--ease)}
+.biblio li:hover{background:rgba(255,255,255,.6);padding-left:2.4em}
+footer{background:var(--deep);padding:36px 0}
+
+/* ---------- scroll reveal ---------- */
+html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+html.js .reveal.in{opacity:1;transform:none}
+html.js .photo.reveal img{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--ease) .15s}
+html.js .photo.reveal.in img{clip-path:inset(0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .reveal,html.js .threshold .th-num,html.js .threshold .th-label,html.js .threshold .th-years,html.js .threshold h2,html.js .threshold .th-cue{opacity:1!important;transform:none!important}
+  html.js .threshold .th-bg,html.js .photo.reveal img{clip-path:none!important}
+  html.js .threshold .th-years::after{transform:none!important}
+}
+@media print{.bar,.rail,.lightbox,.tip,.next-room,.threshold .th-cue{display:none!important}}
 </style>
 </head>
 <body>
@@ -161,7 +345,8 @@ footer a{color:var(--on)}
       <dl class="meta">
         <div><dt>Curated by</dt><dd>Ibrahim Wichka</dd></div>
       </dl>
-      <div class="mini"><div class="mini-map"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Blank_map_of_Afghanistan_districts.svg/960px-Blank_map_of_Afghanistan_districts.svg.png" width="960" height="609" alt="Outline map of Afghanistan" referrerpolicy="no-referrer"></div><div class="mini-flags"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/960px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" width="960" height="640" alt="Flag of the United Kingdom" title="Britain"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_the_Soviet_Union.svg/960px-Flag_of_the_Soviet_Union.svg.png" width="960" height="640" alt="Flag of the Soviet Union" title="Soviet Union"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/960px-Flag_of_the_United_States.svg.png" width="960" height="640" alt="Flag of the United States" title="United States"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_Pakistan.svg/960px-Flag_of_Pakistan.svg.png" width="960" height="640" alt="Flag of Pakistan" title="Pakistan"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Flag_of_Iran.svg/960px-Flag_of_Iran.svg.png" width="960" height="640" alt="Flag of Iran" title="Iran"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/960px-Flag_of_Saudi_Arabia.svg.png" width="960" height="640" alt="Flag of Saudi Arabia" title="Saudi Arabia"></div></div>
+      <div class="mini"><div class="mini-map"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Blank_map_of_Afghanistan_districts.svg/960px-Blank_map_of_Afghanistan_districts.svg.png" width="960" height="609" alt="Outline map of Afghanistan" referrerpolicy="no-referrer"></div><div class="mini-flags"><span class="flag" data-name="Britain"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/960px-Flag_of_the_United_Kingdom_%281-2%29.svg.png" width="960" height="640" alt="Flag of the United Kingdom" title="Britain"></span><span class="flag" data-name="Soviet Union"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_the_Soviet_Union.svg/960px-Flag_of_the_Soviet_Union.svg.png" width="960" height="640" alt="Flag of the Soviet Union" title="Soviet Union"></span><span class="flag" data-name="United States"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_United_States.svg/960px-Flag_of_the_United_States.svg.png" width="960" height="640" alt="Flag of the United States" title="United States"></span><span class="flag" data-name="Pakistan"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_Pakistan.svg/960px-Flag_of_Pakistan.svg.png" width="960" height="640" alt="Flag of Pakistan" title="Pakistan"></span><span class="flag" data-name="Iran"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Flag_of_Iran.svg/960px-Flag_of_Iran.svg.png" width="960" height="640" alt="Flag of Iran" title="Iran"></span><span class="flag" data-name="Saudi Arabia"><img referrerpolicy="no-referrer" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/960px-Flag_of_Saudi_Arabia.svg.png" width="960" height="640" alt="Flag of Saudi Arabia" title="Saudi Arabia"></span></div></div>
+      <a class="enter" href="#introduction">Enter the exhibit <span aria-hidden="true">↓</span></a>
     </div>
     <nav class="contents" aria-label="Rooms in this exhibit">
       <p class="label">Five rooms</p>
@@ -183,12 +368,18 @@ footer a{color:var(--on)}
       <a href="#sources">Sources</a>
     </nav>
   </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
 </div>
+
+<nav class="rail" aria-label="Timeline of rooms"><a href="#introduction" data-t="Introduction"><i></i></a><a href="#room-1" data-t="Room 1 · 1880–1901"><i></i></a><a href="#room-2" data-t="Room 2 · 1978–1989"><i></i></a><a href="#room-3" data-t="Room 3 · 1992–1996"><i></i></a><a href="#room-4" data-t="Room 4 · 1996–2001"><i></i></a><a href="#room-5" data-t="Room 5 · 2001–2004"><i></i></a><a href="#sources" data-t="Sources"><i></i></a></nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden><button class="lb-close" type="button" aria-label="Close">×</button><figure><img alt=""><figcaption class="small"></figcaption></figure></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
 
 <main>
 <section id="introduction">
   <div class="col">
-    <div class="intro-head"><div><p class="label">Introduction</p><h2>Two documents on how American interveners perceived, and shaped, Afghanistan’s ethnic composition</h2></div></div>
+    <div class="intro-head"><div><p class="label">Introduction</p><h2>Two documents on how American interveners perceived, and shaped, Afghanistan’s ethnic composition</h2></div><p class="small hint">Dotted terms in the text show a short definition on hover or tap. Click any image to enlarge it.</p></div>
     <div class="docs">
       <div class="doc">
         <p class="yr">1980s</p>
@@ -214,8 +405,8 @@ footer a{color:var(--on)}
 </section>
 
 <section class="room" id="room-1">
+  <div class="threshold" data-era="1"><div class="th-bg" aria-hidden="true"></div><div class="col"><div class="th-grid"><div class="th-num" aria-hidden="true">1</div><div class="th-text"><p class="th-label">Room 1</p><p class="th-years">1880–1901</p><h2>Borders drawn by outsiders gave ethnicity a political map</h2><p class="th-cue" aria-hidden="true">Step inside <span>↓</span></p></div></div></div></div>
   <div class="col">
-    <div class="head"><div class="num" aria-hidden="true">1</div><div><p class="label">Room 1 <span>· 1880–1901</span></p><h2>Borders drawn by outsiders gave ethnicity a political map</h2></div></div>
     <div class="room-body">
       <figure class="photo"><img width="500" height="614" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Durand_Line_Border_Between_Afghanistan_And_Pakistan.jpg/500px-Durand_Line_Border_Between_Afghanistan_And_Pakistan.jpg" alt="Map of the Afghanistan–Pakistan border, which follows the Durand Line" referrerpolicy="no-referrer" style="aspect-ratio:auto;object-fit:contain;max-height:620px"><figcaption class="small"><b>Figure 1.</b> The Durand Line of 1893, which still forms most of the Afghanistan–Pakistan border, cut across Pashtun lands. <span class="credit">Map: Map marked public domain on Wikimedia Commons (U.S. government cartography). <a href="https://commons.wikimedia.org/wiki/File:Durand_Line_Border_Between_Afghanistan_And_Pakistan.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
       <div>
@@ -231,12 +422,13 @@ footer a{color:var(--on)}
     </div>
     <div class="photos"><figure class="photo"><img width="960" height="1355" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Amir_Abdur_Rahman_Khan_of_Afghanistan-cropped.jpg/960px-Amir_Abdur_Rahman_Khan_of_Afghanistan-cropped.jpg" alt="Studio portrait of Amir Abdur Rahman Khan in uniform" referrerpolicy="no-referrer"><figcaption class="small"><b>Amir Abdur Rahman Khan</b>, who ruled Afghanistan from 1880 to 1901 and accepted the Durand Line in 1893. <span class="credit">Image: Frank A. Martin, public domain. <a href="https://commons.wikimedia.org/wiki/File:Amir_Abdur_Rahman_Khan_of_Afghanistan-cropped.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="photo"><img width="960" height="694" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Afghanistan._With_the_afghan_Boundary_Commission_Turkomans_erecting_a_kibitka_in_the_camp_of_Bala_Murghab_-_%28mission%29_Paquier_%3B_%28gravure_d%27apr%C3%A8s_William_Simpson%29_%3B_%28gravure_reprod._par%29_Molteni_-_btv1b53101387d.jpg/960px-thumbnail.jpg" alt="Engraving of Turkmen putting up a tent in the camp of the Afghan Boundary Commission at Bala Murghab" referrerpolicy="no-referrer"><figcaption class="small">Camp of the Anglo-Russian Afghan Boundary Commission at Bala Murghab, c. 1885. Great Britain and Russia surveyed Afghanistan’s northern frontier with little say from Afghans. <span class="credit">Image: After William Simpson, Bibliothèque nationale de France, public domain. <a href="https://commons.wikimedia.org/wiki/File:Afghanistan._With_the_afghan_Boundary_Commission_Turkomans_erecting_a_kibitka_in_the_camp_of_Bala_Murghab_-_(mission)_Paquier_;_(gravure_d%27apr%C3%A8s_William_Simpson)_;_(gravure_reprod._par)_Molteni_-_btv1b53101387d.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
     <div class="para"><p>Pashtun identity is central to understanding how foreign powers were able to gain influence in Afghanistan. In the late 1800s, the British, who controlled India, helped Amir Abdur Rahman Khan rise to power in Afghanistan, putting Pashtuns in a position of dominance at the expense of other ethnic groups in the country. Abdur Rahman Khan ruled Afghanistan in the last few decades of the nineteenth century with backing from British India, which gave him weapons, money, and protection against foreign aggression in exchange for control over Afghan foreign policy and for serving as a buffer against Russian expansion. Abdur Rahman established two pivotal boundaries: the northern border with the Russian Empire and the Durand Line with British India. These borders were preserved later, as the post-Soviet Central Asian republics were formed and as Pakistan was created. The Durand Line is especially important because it split Pashtun lands in half between Afghan and British control, weakening the tribal unity that existed among various Pashtun claims, which ultimately benefited Britain. Abdur Rahman also conducted campaigns against other ethnic groups, such as the Hazaras and the Tajiks, in order to crush their autonomous rule and centralize power.</p></div><div class="sub" style="margin-top:22px"><h4>Analysis</h4><p>The Durand Line Agreement shows how foreign powers drew ethnicity into politics without ever naming it. The map they drew decided where Afghanistan ended, and that line fell across Pashtun lands, splitting one people between two states. Schetter makes the point that this state “created an ethnic hierarchy” but also argues that there were “surprisingly few ethnic conflicts.” This assertion itself concedes that the hierarchy was real. Although open ethnic war may not have occurred on a full scale, Abdur Rahman Khan took enough initiatives to curb the influence of non-Pashtuns in Afghanistan to suggest that ethnicity was more important and more problematic than one might expect. These campaigns by the Amir were also backed by British weapons and money, so foreign backing was what let him crush rivals early, so that the ethnic ordering did not need to be fought over until the Cold War.</p></div>
+    <a class="next-room" href="#room-2"><span class="nr-k">Continue</span><span class="nr-t"><b>Room 2 · 1978–1989</b> The Cold War taught leaders to see Afghans by ethnicity, not nation</span><span class="nr-a" aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <section class="room" id="room-2">
+  <div class="threshold" data-era="2"><div class="th-bg" aria-hidden="true"></div><div class="col"><div class="th-grid"><div class="th-num" aria-hidden="true">2</div><div class="th-text"><p class="th-label">Room 2</p><p class="th-years">1978–1989</p><h2>The Cold War taught leaders to see Afghans by ethnicity, not nation</h2><p class="th-cue" aria-hidden="true">Step inside <span>↓</span></p></div></div></div></div>
   <div class="col">
-    <div class="head"><div class="num" aria-hidden="true">2</div><div><p class="label">Room 2 <span>· 1978–1989</span></p><h2>The Cold War taught leaders to see Afghans by ethnicity, not nation</h2></div></div>
     <div class="room-body">
       <figure class="photo"><img width="960" height="753" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Afghanistan_insurgency_1985.png/960px-Afghanistan_insurgency_1985.png" alt="CIA map of the areas where the main mujahidin factions operated in 1985" referrerpolicy="no-referrer" style="aspect-ratio:auto;object-fit:contain;max-height:620px"><figcaption class="small"><b>Figure 2.</b> In 1979 the Soviet Union’s Turkmen, Uzbek and Tajik republics bordered Afghanistan. Taraki asked Moscow to send soldiers from these peoples to put down the uprising in Herat. <span class="credit">Map: Central Intelligence Agency, public domain. <a href="https://commons.wikimedia.org/wiki/File:Afghanistan_insurgency_1985.png" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
       <div>
@@ -252,12 +444,13 @@ footer a{color:var(--on)}
     </div>
     <div class="photos"><figure class="photo"><img width="550" height="390" src="https://upload.wikimedia.org/wikipedia/commons/c/cb/%D0%9D%D1%83%D1%80_%D0%9C%D0%BE%D1%85%D0%B0%D0%BC%D0%BC%D0%B0%D0%B4_%D0%A2%D0%B0%D1%80%D0%B0%D0%BA%D0%B8_%28%D0%B2_%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B5%29_%D0%B2_%D1%85%D0%BE%D0%B4%D0%B5_%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%B0_%D0%B2_%D0%A1%D0%A1%D0%A1%D0%A0._1979_%D0%B3.jpg" alt="Nur Muhammad Taraki between Andrei Gromyko and Leonid Brezhnev" referrerpolicy="no-referrer"><figcaption class="small"><b>Nur Muhammad Taraki</b> (centre) on a visit to the Soviet Union in 1979, with Andrei Gromyko (left) and Leonid Brezhnev (right). <span class="credit">Image: V. Musaelyan and A. Stuzh / TASS, CC BY 4.0. <a href="https://commons.wikimedia.org/wiki/File:%D0%9D%D1%83%D1%80_%D0%9C%D0%BE%D1%85%D0%B0%D0%BC%D0%BC%D0%B0%D0%B4_%D0%A2%D0%B0%D1%80%D0%B0%D0%BA%D0%B8_(%D0%B2_%D1%86%D0%B5%D0%BD%D1%82%D1%80%D0%B5)_%D0%B2_%D1%85%D0%BE%D0%B4%D0%B5_%D0%B2%D0%B8%D0%B7%D0%B8%D1%82%D0%B0_%D0%B2_%D0%A1%D0%A1%D0%A1%D0%A0._1979_%D0%B3.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="photo"><img width="960" height="675" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/RIAN_archive_644445_First_stage_of_Soviet_troops_withdrawal_from_Afghanistan..jpg/960px-RIAN_archive_644445_First_stage_of_Soviet_troops_withdrawal_from_Afghanistan..jpg" alt="Soviet troops and armoured vehicles during the 1986 partial withdrawal from Afghanistan" referrerpolicy="no-referrer"><figcaption class="small">The first stage of a partial Soviet troop withdrawal, October 1986. Moscow’s war lasted until February 1989. <span class="credit">Image: Alexandr Graschenkov / RIA Novosti, CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:RIAN_archive_644445_First_stage_of_Soviet_troops_withdrawal_from_Afghanistan..jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
     <div class="para"><p>The Cold War between the United States and the Soviet Union taught Afghan leaders to see their own population through ethnicity, because outsiders armed and negotiated with Afghans as ethnic groups, not as a nation. In 1978, Nur Muhammad Taraki became Afghanistan’s communist leader, taking his power from Soviet power. As a result of an uprising that was taking place against him, he appealed to the Soviets for support, demanding intervention and the arming of various militias from ethnic groups in the north of Afghanistan, like the Uzbeks and Kyrgyz, in order to counter the rebellion. This uprising, centered in Herat, was led by Ismail Khan, an Afghan army officer who joined the revolt. In the ensuing war, the resistance was headed by several mujahidin leaders who largely drew their support along ethnic lines, including Ahmad Shah Massoud and Burhanuddin Rabbani, both Tajiks, and Gulbuddin Hekmatyar, a Pashtun. The leaders of the Soviet-backed regime also changed several times during the war: Taraki was replaced by Hafizullah Amin, Amin by Babrak Karmal, and Karmal by Najibullah. One of the most notable figures during the war was Abdul Rashid Dostum, who headed the Uzbek militias that fought to defend the Soviet-backed regime.</p></div><div class="sub" style="margin-top:22px"><h4>Analysis</h4><p>Taraki’s request to Kosygin shows how deeply ethnic thinking had entered the war before it began. His reason for asking for the sending of specifically Uzbek, Tajik, and Turkmen soldiers is that they can blend into the people of northern Afghanistan, assuming that ethnicity is enough to make a foreign soldier pass as an Afghan, and that outside force can be disguised as ethnic kinship. Although the Soviets did not end up moving forward with this in practice at that point, they later contributed toward building ethnic militias like Dostum’s Uzbek force, while the resistance was led by commanders like Massoud, Rabbani, and Hekmatyar, who largely gained support based on their ties to their fellow Pashtuns and Tajiks, combined with other ideological factors. Furthermore, each time that the Soviet-backed regime changed leaders, the same pattern continued of outsiders like the U.S. and the Soviet Union arming whoever could mobilize a group to fight the opposite side’s forces and proxies. Ethnicity became a way to organize war because foreign powers rewarded it, not because it was an actual cause of conflict.</p></div>
+    <a class="next-room" href="#room-3"><span class="nr-k">Continue</span><span class="nr-t"><b>Room 3 · 1992–1996</b> Foreign-armed parties turned ethnic difference into front lines</span><span class="nr-a" aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <section class="room" id="room-3">
+  <div class="threshold" data-era="3"><div class="th-bg" aria-hidden="true"></div><div class="col"><div class="th-grid"><div class="th-num" aria-hidden="true">3</div><div class="th-text"><p class="th-label">Room 3</p><p class="th-years">1992–1996</p><h2>Foreign-armed parties turned ethnic difference into front lines</h2><p class="th-cue" aria-hidden="true">Step inside <span>↓</span></p></div></div></div></div>
   <div class="col">
-    <div class="head"><div class="num" aria-hidden="true">3</div><div><p class="label">Room 3 <span>· 1992–1996</span></p><h2>Foreign-armed parties turned ethnic difference into front lines</h2></div></div>
     <div class="room-body">
       <figure class="photo"><img width="960" height="776" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Afghanistan_en_1992.png/960px-Afghanistan_en_1992.png" alt="Map of territory controlled by rival mujahidin parties in Afghanistan in 1992" referrerpolicy="no-referrer" style="aspect-ratio:auto;object-fit:contain;max-height:620px"><figcaption class="small"><b>Figure 3.</b> Mujahidin parties based in Peshawar were armed through Pakistan during the 1980s; after 1992 they fought each other for Kabul. <span class="credit">Map: Dausset, CC BY-SA 3.0. <a href="https://commons.wikimedia.org/wiki/File:Afghanistan_en_1992.png" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
       <div>
@@ -274,12 +467,13 @@ footer a{color:var(--on)}
     </div>
     <div class="photos one"><figure class="photo"><img width="960" height="635" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Kabul_during_civil_war_of_fundamentalists_1993.jpg/960px-Kabul_during_civil_war_of_fundamentalists_1993.jpg" alt="Ruined buildings in Kabul during the 1993 civil war" referrerpolicy="no-referrer"><figcaption class="small">Kabul in 1993, as rival mujahidin parties fought over the capital. <span class="credit">Image: RAWA, CC BY 3.0. <a href="https://commons.wikimedia.org/wiki/File:Kabul_during_civil_war_of_fundamentalists_1993.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
     <div class="para"><p>Various foreign-armed parties fought over control of Kabul after the defeat of the Soviet-backed government. These factions were largely ethnically and ideologically based. Burhanuddin Rabbani and Ahmad Shah Massoud led the Jamiat-i Islami, comprised mainly of Tajiks, while Gulbuddin Hekmatyar headed the Hezb-e-Islami, which had refused to share power in an interim government that the mujahideen parties had agreed to as part of the Peshawar Accord. Abdul Rashid Dostum’s powerful militia continued to assert itself, continuously switching sides between allying with Massoud and allying with Hekmatyar. The Hazaras even had their own group, known as the Hizb-i-Wahdat, which took part in these shifting power struggles. What makes the case for the importance of foreign involvement so important during the period of the mujahideen’s civil war was that each faction was more or less supported by a certain foreign power, largely because of their political agendas and the vow for ideological influence.</p></div><div class="sub" style="margin-top:22px"><h4>Analysis</h4><p>Schetter mentions that these political movements used ethnicity to drive justification of their existence and their struggle, and his claim is backed up by the various ethnic compositions of these various groups. In addition to that, various foreign powers sought to fulfill their political goals by supporting certain ethnicities with money, weapons, and transit. Pakistan, which had played somewhat of a double game during this conflict, arranged the Peshawar Accord but chose to support Gulbuddin Hekmatyar and his Pashtun forces, providing artillery, rockets, and safe haven. Not only was Hekmatyar dependent on Pakistani intelligence for his own survival, but his success as an Islamist Pashtun proxy would have created a strong connection between Pakistan and Afghanistan, given the millions of Pashtuns that live across the border in Pakistan, who would actively stoke separatist movements in the name of ethnic nationalism. Ahmad Shah Massoud and the Tajiks received some help from Iran, which was sympathetic to the Rabbani government. Uzbekistan, which wished for a secure southern border with Afghanistan, backed Abdul Rashid Dostum and his Uzbek militia, and finally, Iran also chose to back the Hazaras, reinforced by a common Shia Muslim identity. Overall, each faction’s foreign patron matched its ethnic identity, which supports the argument of this exhibit: by arming and funding ethnic factions, foreign powers made ethnicity the way power was organized and fought over in Kabul.</p></div>
+    <a class="next-room" href="#room-4"><span class="nr-k">Continue</span><span class="nr-t"><b>Room 4 · 1996–2001</b> Rival foreign patrons made ethnic and sectarian killing pay</span><span class="nr-a" aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <section class="room" id="room-4">
+  <div class="threshold" data-era="4"><div class="th-bg" aria-hidden="true"></div><div class="col"><div class="th-grid"><div class="th-num" aria-hidden="true">4</div><div class="th-text"><p class="th-label">Room 4</p><p class="th-years">1996–2001</p><h2>Rival foreign patrons made ethnic and sectarian killing pay</h2><p class="th-cue" aria-hidden="true">Step inside <span>↓</span></p></div></div></div></div>
   <div class="col">
-    <div class="head"><div class="num" aria-hidden="true">4</div><div><p class="label">Room 4 <span>· 1996–2001</span></p><h2>Rival foreign patrons made ethnic and sectarian killing pay</h2></div></div>
     <div class="room-body">
       <figure class="photo"><img width="500" height="384" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Northern_Alliance_vs_Taliban_in_1996-2001.png/500px-Northern_Alliance_vs_Taliban_in_1996-2001.png" alt="Map showing the Northern Alliance holding the north and the Taliban the rest of Afghanistan, 1996–2001" referrerpolicy="no-referrer" style="aspect-ratio:auto;object-fit:contain;max-height:620px"><figcaption class="small"><b>Figure 4.</b> Afghanistan’s neighbours backed opposing sides in the late 1990s. The Taliban took Mazar-i Sharif in August 1998. <span class="credit">Map: Firdavs Kulolov, CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Northern_Alliance_vs_Taliban_in_1996-2001.png" target="_blank" rel="noopener">Source</a></span></figcaption></figure>
       <div>
@@ -296,12 +490,13 @@ footer a{color:var(--on)}
     </div>
     <div class="photos"><figure class="photo"><img width="924" height="534" src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Blue_Mosque_%28general_view%29%2C_Mazar-i_Sharif%2C_Afghanistan.jpg" alt="The Blue Mosque (Shrine of Hazrat Ali) in Mazar-i Sharif" referrerpolicy="no-referrer"><figcaption class="small">The Blue Mosque, Mazar-i Sharif, the city the Taliban took in August 1998 (photo from 2023). <span class="credit">Image: Saeedeh Joshaghani et al., CC BY-SA 4.0. <a href="https://commons.wikimedia.org/wiki/File:Blue_Mosque_(general_view),_Mazar-i_Sharif,_Afghanistan.jpg" target="_blank" rel="noopener">Source</a></span></figcaption></figure><figure class="photo"><img width="960" height="676" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/011215-F-3961R-018_Northern_Alliance_troops_under_General_Dostum%27s_command_in_Mazar-e_Sharif.JPEG/960px-011215-F-3961R-018_Northern_Alliance_troops_under_General_Dostum%27s_command_in_Mazar-e_Sharif.JPEG" alt="Northern Alliance fighters sitting on a wall in a Mazar-i Sharif street" referrerpolicy="no-referrer"><figcaption class="small">Fighters under General Dostum in Mazar-i Sharif, December 2001, soon after the Taliban lost the city. <span class="credit">Image: SSgt Cecilio Ricardo, U.S. Air Force, public domain. <a href="https://commons.wikimedia.org/wiki/File:011215-F-3961R-018_Northern_Alliance_troops_under_General_Dostum%27s_command_in_Mazar-e_Sharif.JPEG" target="_blank" rel="noopener">Source</a></span></figcaption></figure></div>
     <div class="para"><p>Rival foreign patrons continued to provide backing to factions in the late-1990s civil war, creating a more involved proxy conflict where military backing rewarded ethnic tensions and violence. The predominantly Pashtun Taliban was backed by Pakistan, capturing Kabul in 1996. Pakistan played a huge role in the supply of weapons, funding, fighters, and even training thousands of its own people within its domain to then send over the border. Various officers in Pakistan’s army and the Inter-Services Intelligence (ISI) helped plan and execute major Taliban offensives, and direct funds were provided through cross-border smuggling. Pakistan eventually recognized the Taliban’s emirate in 1997. On the other side, various countries worked towards strengthening the Northern Alliance, united by Tajik, Uzbek, and Hazara commanders. They were backed by Iran, Russia, Uzbekistan, and Tajikistan. Each had its own agenda, but it largely centered around supporting co-ethnic populations, working towards countering the religious extremism pushed by the Taliban that could spill across the border, and also proxy warfare. For the last reason, India also joined in backing the Northern Alliance, hoping to counterbalance Pakistan’s influence and also prevent Afghanistan from becoming a haven for training camps that could supply fighters for the insurgency against Indian occupation in Kashmir. This concern was sharpened in December 1999, when hijackers of Indian Airlines Flight 814 landed the plane at Kandahar in Taliban-held Afghanistan.</p></div><div class="sub" style="margin-top:22px"><h4>Analysis</h4><p>The Human Rights Watch report shows how identity decided who was killed in the conflict. When the Taliban took Mazar-i Sharif in 1998, the Hazaras were particularly targeted for their ethnic and religious identity. Pakistan was reportedly also instrumental in providing support again for the Taliban to carry out that offensive and conduct the massacre. The overwhelmingly non-Pashtun Northern Alliance’s backers followed a similar logic, and their respective patron countries supported commanders who stood for their political interests. Although various Pashtuns joined the alliance later, many of them were shunned and killed by the Taliban for opposing them despite being from their community. The Taliban also faced few consequences for targeting the Hazara community because the foreign support behind its offensive did not depend on how it treated civilians or on the ethical nature of the Taliban as a proxy. This supports the argument that foreign powers did not create these ethnic divisions, but by arming and funding factions that were aligned with them either politically or socially, they made ethnic and sectarian violence a way to win.</p></div>
+    <a class="next-room" href="#room-5"><span class="nr-k">Continue</span><span class="nr-t"><b>Room 5 · 2001–2004</b> The new state wrote ethnic division into law</span><span class="nr-a" aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <section class="room" id="room-5">
+  <div class="threshold" data-era="5"><div class="th-bg" aria-hidden="true"></div><div class="col"><div class="th-grid"><div class="th-num" aria-hidden="true">5</div><div class="th-text"><p class="th-label">Room 5</p><p class="th-years">2001–2004</p><h2>The new state wrote ethnic division into law</h2><p class="th-cue" aria-hidden="true">Step inside <span>↓</span></p></div></div></div></div>
   <div class="col">
-    <div class="head"><div class="num" aria-hidden="true">5</div><div><p class="label">Room 5 <span>· 2001–2004</span></p><h2>The new state wrote ethnic division into law</h2></div></div>
     <div class="room-body">
       <figure><div class="mat"><div class="article"><p class="art-h">Article 4</p><p class="art-t">“The nation of Afghanistan is comprised of the following ethnic groups:”</p><ol><li><span>01</span>Pashtun</li><li><span>02</span>Tajik</li><li><span>03</span>Hazara</li><li><span>04</span>Uzbak</li><li><span>05</span>Turkman</li><li><span>06</span>Baluch</li><li><span>07</span>Pashai</li><li><span>08</span>Nuristani</li><li><span>09</span>Aymaq</li><li><span>10</span>Arab</li><li><span>11</span>Qirghiz</li><li><span>12</span>Qizilbash</li><li><span>13</span>Gujur</li><li><span>14</span>Brahwui</li></ol><p class="art-t">“…and others.”</p></div></div><figcaption class="small"><b>Figure 5.</b> The fourteen ethnic groups named in Article 4 of the 2004 constitution, the same groups Article 20 requires the national anthem to name. Spellings as in the official English text.</figcaption></figure>
       <div>
@@ -316,6 +511,7 @@ footer a{color:var(--on)}
       </div>
     </div>
     <div class="sub" style="margin-top:8px"><h4>Analysis</h4><p>Article 4 of the 2004 constitution names fourteen ethnic groups as the nation of Afghanistan, and Article 20 requires the national anthem to name them as well. The new state built under the U.S.-led intervention did not move past ethnicity at all. It essentially wrote ethnicity into the founding law, so that belonging in Afghanistan is defined through belonging to a listed group. Schetter warned that “by linking political office and ethnicity the conflict in Afghanistan will be stabilized and even intensified.” We can see this concept at work today, as under the Taliban-controlled government, Pashtuns, and more specifically those wishing to enforce the Pashtunwali code of conduct, have seen their power in Afghanistan increase since the Taliban retook power in 2021. Because of this, the issue of ethnic minorities and the danger of specific groups like the Hazara being targeted has been repeatedly raised, and it plays a huge part in the internal conflicts between the various factions in the current state of Afghanistan. Ethnicity therefore remains the way power is organized in Afghanistan, and the system that foreign powers rewarded for a century is now both official and contested.</p></div>
+    <a class="next-room" href="#sources"><span class="nr-k">Continue</span><span class="nr-t"><b>Sources</b> Works cited and image credits</span><span class="nr-a" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -381,6 +577,114 @@ document.querySelectorAll('#nav a, .contents a, .bar .name').forEach(a=>a.addEve
 document.querySelectorAll('img').forEach(i=>i.addEventListener('load',realign));
 if(document.fonts)document.fonts.ready.then(realign);
 }
+</script>
+<script>
+// ---- exhibit interactions (progressive enhancement: page works without any of this) ----
+(()=>{
+const root=document.documentElement;
+root.classList.remove('no-js');root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(q,c=document)=>[...c.querySelectorAll(q)];
+
+// source-type chips
+$('.cite b').forEach(b=>{b.textContent=b.textContent.replace(/\.\s*$/,'');if(/^Secondary/i.test(b.textContent))b.style.background='#4a5670'});
+
+// ---- scroll reveal ----
+const targets=$('.doc,.intro-cols>div,.room .q,.room .photo,.room>.col>.para,.room>.col>.sub,.article,.next-room,.docs+.intro-cols h3');
+targets.forEach(t=>t.classList.add('reveal'));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+targets.forEach(t=>io.observe(t));
+const tio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');tio.unobserve(e.target)}})},{threshold:.25});
+$('.threshold').forEach(t=>tio.observe(t));
+// safety net: never leave content hidden
+setTimeout(()=>{$('.reveal:not(.in),.threshold:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight*1.2)el.classList.add('in')})},2500);
+
+// ---- reading progress + timeline rail ----
+const bar=$('.progress i')[0],rail=$('.rail')[0],hero=$('header.title')[0];
+const railLinks=$('.rail a'),ids=railLinks.map(a=>a.getAttribute('href'));
+const secs=ids.map(h=>document.querySelector(h));
+let tick=false;
+function onScroll(){
+  tick=false;
+  const h=document.documentElement.scrollHeight-innerHeight;
+  if(bar)bar.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/h))+')';
+  if(rail)rail.classList.toggle('show',scrollY>hero.offsetHeight*.7);
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.45)cur=i});
+  railLinks.forEach((a,i)=>a.classList.toggle('on',i===cur));
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+
+// ---- lightbox ----
+const lb=$('#lightbox')[0],lbImg=$('img',lb)[0],lbCap=$('figcaption',lb)[0];let lastFocus=null;
+function openLb(img){
+  lastFocus=document.activeElement;
+  lbImg.src=img.currentSrc||img.src;lbImg.alt=img.alt;
+  const f=img.closest('figure'),c=f&&f.querySelector('figcaption');
+  lbCap.innerHTML=c?c.innerHTML:'';
+  lb.hidden=false;document.body.style.overflow='hidden';$('.lb-close',lb)[0].focus();
+}
+function closeLb(){lb.hidden=true;document.body.style.overflow='';lbImg.removeAttribute('src');if(lastFocus)lastFocus.focus()}
+$('.photo img').forEach(i=>{i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label','Enlarge image: '+i.alt);
+  i.addEventListener('click',()=>openLb(i));
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i)}})});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-close'))closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
+
+// ---- key terms (hover / focus / tap) ----
+const GLOSS=[
+ ['Durand Line','The border agreed in 1893 between Amir Abdur Rahman Khan and Sir Mortimer Durand of British India. It still forms most of the Afghanistan–Pakistan border and divides Pashtun lands.'],
+ ['Peshawar Accord','An April 1992 agreement among mujahideen parties, arranged in Pakistan, to form an interim government after the fall of the Soviet-backed government.'],
+ ['Northern Alliance','The anti-Taliban coalition of mainly Tajik, Uzbek and Hazara commanders that held the north of Afghanistan in the late 1990s.'],
+ ['Jamiat-i Islami','A mainly Tajik mujahideen party led by Burhanuddin Rabbani, with Ahmad Shah Massoud as its best-known commander.'],
+ ['Hezb-e-Islami','The mujahideen party led by Gulbuddin Hekmatyar, which drew mostly Pashtun support.'],
+ ['Hizb-i-Wahdat','The main Hazara party, strong in west Kabul and the central highlands.'],
+ ['Inter-Services Intelligence','Pakistan’s military intelligence agency (ISI), which supplied and trained many Afghan factions.'],
+ ['Pashtunwali','The traditional code of conduct and customary law of Pashtun communities.'],
+ ['mujahideen','Afghan Islamist fighters who resisted the Soviet-backed government and the Soviet army in the 1980s; after 1992 many of their parties fought one another.'],
+ ['Hazaras','A mostly Shi’a Muslim, Persian-speaking people concentrated in the central highlands of Afghanistan.']
+];
+const used=new Set();
+const scopes=$('.intro-cols p,.room>.col>.para p,.room>.col>.sub p');
+GLOSS.forEach(([term,def])=>{
+  const re=new RegExp('\\b'+term.replace(/[-/\\^$*+?.()|[\]{}]/g,'\\$&')+'\\b');
+  for(const sc of scopes){
+    if(used.has(term))break;
+    const w=document.createTreeWalker(sc,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){
+      const m=re.exec(n.nodeValue);if(!m)continue;
+      const after=n.splitText(m.index);after.splitText(term.length);
+      const b=document.createElement('button');b.type='button';b.className='term';b.dataset.def=def;b.dataset.term=term;
+      b.textContent=after.nodeValue;after.parentNode.replaceChild(b,after);used.add(term);break;
+    }
+  }
+});
+const tip=$('#tip')[0];let tipFor=null;
+function showTip(el){
+  tipFor=el;tip.innerHTML='<b></b><span></span>';tip.firstChild.textContent=el.dataset.term;tip.lastChild.textContent=el.dataset.def;
+  tip.hidden=false;
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=r.left+scrollX+r.width/2-w/2;x=Math.max(scrollX+12,Math.min(x,scrollX+innerWidth-w-12));
+  let y=r.top+scrollY-h-10;if(r.top<h+16)y=r.bottom+scrollY+10;
+  tip.style.left=x+'px';tip.style.top=y+'px';el.setAttribute('aria-describedby','tip');
+}
+function hideTip(){if(tipFor)tipFor.removeAttribute('aria-describedby');tip.hidden=true;tipFor=null}
+document.addEventListener('mouseover',e=>{const t=e.target.closest('.term');if(t)showTip(t)});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.term'))hideTip()});
+document.addEventListener('focusin',e=>{const t=e.target.closest('.term');if(t)showTip(t)});
+document.addEventListener('focusout',e=>{if(e.target.closest('.term'))hideTip()});
+document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t){tipFor===t?hideTip():showTip(t)}else if(!e.target.closest('#tip'))hideTip()});
+addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+
+// ---- keyboard: J / K step between rooms ----
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/input|textarea/i.test(e.target.tagName)||!lb.hidden)return;
+  const dir=(e.key==='j')?1:(e.key==='k')?-1:0;if(!dir)return;
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=70)cur=i});
+  const nx=secs[Math.max(0,Math.min(secs.length-1,cur+dir))];
+  if(nx){e.preventDefault();nx.scrollIntoView({behavior:reduce?'auto':'smooth'})}
+});
+})();
 </script>
 </body>
 </html>
